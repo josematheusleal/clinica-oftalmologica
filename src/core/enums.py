@@ -1,0 +1,98 @@
+from enum import StrEnum
+
+
+class PerfilUsuario(StrEnum):
+    ADMIN = "ADMIN"
+    OPERACIONAL = "OPERACIONAL"
+    FINANCEIRO = "FINANCEIRO"
+
+
+class TipoCategoria(StrEnum):
+    PRODUTO = "PRODUTO"
+    SERVICO = "SERVICO"
+
+
+class TipoProduto(StrEnum):
+    OPTICO = "OPTICO"
+    INSUMO = "INSUMO"
+
+
+class TipoMovimentacaoEstoque(StrEnum):
+    ENTRADA_COMPRA = "ENTRADA_COMPRA"
+    SAIDA_VENDA = "SAIDA_VENDA"
+    CONSUMO_ATENDIMENTO = "CONSUMO_ATENDIMENTO"
+    AJUSTE_ENTRADA = "AJUSTE_ENTRADA"
+    AJUSTE_SAIDA = "AJUSTE_SAIDA"
+    ESTORNO = "ESTORNO"
+
+
+class OrigemOperacao(StrEnum):
+    COMPRA = "COMPRA"
+    VENDA = "VENDA"
+    ATENDIMENTO = "ATENDIMENTO"
+    AJUSTE = "AJUSTE"
+    MANUAL = "MANUAL"
+
+
+class StatusCompra(StrEnum):
+    PENDENTE = "PENDENTE"
+    RECEBIDA = "RECEBIDA"
+    CANCELADA = "CANCELADA"
+
+
+class StatusVenda(StrEnum):
+    ORCAMENTO = "ORCAMENTO"
+    CONFIRMADA = "CONFIRMADA"
+    CANCELADA = "CANCELADA"
+
+
+class FormaPagamento(StrEnum):
+    DINHEIRO = "DINHEIRO"
+    PIX = "PIX"
+    CARTAO_CREDITO = "CARTAO_CREDITO"
+    CARTAO_DEBITO = "CARTAO_DEBITO"
+    CONVENIO = "CONVENIO"
+    TRANSFERENCIA = "TRANSFERENCIA"
+
+
+class StatusAtendimento(StrEnum):
+    AGENDADO = "AGENDADO"
+    CONCLUIDO = "CONCLUIDO"
+    CANCELADO = "CANCELADO"
+
+
+class TipoContaFinanceira(StrEnum):
+    PAGAR = "PAGAR"
+    RECEBER = "RECEBER"
+
+
+class CategoriaFinanceira(StrEnum):
+    COMPRA_ESTOQUE = "COMPRA_ESTOQUE"
+    VENDA_OPTICA = "VENDA_OPTICA"
+    ATENDIMENTO_CLINICO = "ATENDIMENTO_CLINICO"
+    DESPESA_OPERACIONAL = "DESPESA_OPERACIONAL"
+    OUTRAS_RECEITAS = "OUTRAS_RECEITAS"
+
+
+class StatusContaFinanceira(StrEnum):
+    ABERTA = "ABERTA"
+    PAGA = "PAGA"
+    CANCELADA = "CANCELADA"
+
+
+class TipoLancamentoCaixa(StrEnum):
+    ENTRADA = "ENTRADA"
+    SAIDA = "SAIDA"
+    ESTORNO_ENTRADA = "ESTORNO_ENTRADA"
+    ESTORNO_SAIDA = "ESTORNO_SAIDA"
+
+
+class ModuloSistema(StrEnum):
+    INICIO = "INICIO"
+    CADASTROS = "CADASTROS"
+    ESTOQUE = "ESTOQUE"
+    COMPRAS = "COMPRAS"
+    VENDAS = "VENDAS"
+    OPERACIONAL = "OPERACIONAL"
+    FINANCEIRO = "FINANCEIRO"
+    ADMINISTRACAO = "ADMINISTRACAO"
