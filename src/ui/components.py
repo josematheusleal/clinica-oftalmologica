@@ -40,13 +40,11 @@ def cabecalho_pagina(
     secao: str = "Gestão Clínica Integrada",
 ) -> None:
     st.markdown(
-        f"""
-        <div class="pagina-cabecalho">
-            <div class="pagina-kicker">{html.escape(secao)}</div>
-            <h1 class="pagina-titulo">{html.escape(titulo)}</h1>
-            <p class="pagina-subtitulo">{html.escape(subtitulo)}</p>
-        </div>
-        """,
+        f'<div class="pagina-cabecalho">'
+        f'<div class="pagina-kicker">{html.escape(secao)}</div>'
+        f'<h1 class="pagina-titulo">{html.escape(titulo)}</h1>'
+        f'<p class="pagina-subtitulo">{html.escape(subtitulo)}</p>'
+        f"</div>",
         unsafe_allow_html=True,
     )
 

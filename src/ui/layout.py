@@ -63,17 +63,15 @@ def renderizar_barra_lateral(
     modulos_disponiveis: list[ModuloSistema],
 ) -> ModuloSistema:
     st.sidebar.markdown(
-        f"""
-        <div class="sidebar-marca">
-            <div class="sidebar-marca-sigla">ERP Oftalmologia</div>
-            <div class="sidebar-marca-nome">Clínica Oftalmológica</div>
-        </div>
-        <div class="sidebar-user-card">
-            <div class="sidebar-user-nome">{html.escape(usuario.nome)}</div>
-            <div class="sidebar-user-email">{html.escape(usuario.email)}</div>
-            <span class="perfil-badge">{html.escape(usuario.perfil.value)}</span>
-        </div>
-        """,
+        f'<div class="sidebar-marca">'
+        f'<div class="sidebar-marca-sigla">ERP Oftalmologia</div>'
+        f'<div class="sidebar-marca-nome">Clínica Oftalmológica</div>'
+        f"</div>"
+        f'<div class="sidebar-user-card">'
+        f'<div class="sidebar-user-nome">{html.escape(usuario.nome)}</div>'
+        f'<div class="sidebar-user-email">{html.escape(usuario.email)}</div>'
+        f'<span class="perfil-badge">{html.escape(usuario.perfil.value)}</span>'
+        f"</div>",
         unsafe_allow_html=True,
     )
     st.sidebar.divider()

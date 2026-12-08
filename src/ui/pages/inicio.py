@@ -58,13 +58,11 @@ def renderizar_inicio(
 
     st.subheader("Fluxo integrado do ERP")
     cards_html = "".join(
-        f"""
-        <div class="fluxo-card">
-            <span class="fluxo-numero">{numero}</span>
-            <div class="fluxo-titulo">{html.escape(titulo)}</div>
-            <p class="fluxo-texto">{html.escape(descricao)}</p>
-        </div>
-        """
+        f'<div class="fluxo-card">'
+        f'<span class="fluxo-numero">{numero}</span>'
+        f'<div class="fluxo-titulo">{html.escape(titulo)}</div>'
+        f'<p class="fluxo-texto">{html.escape(descricao)}</p>'
+        f"</div>"
         for numero, titulo, descricao in ETAPAS_FLUXO
     )
     st.markdown(f'<div class="fluxo-grid">{cards_html}</div>', unsafe_allow_html=True)

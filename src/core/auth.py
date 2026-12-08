@@ -31,15 +31,12 @@ def exigir_autenticacao(auth_service: AuthService) -> Usuario:
         _, coluna_central, _ = st.columns([1, 1.35, 1])
         with coluna_central:
             st.markdown(
-                f"""
-                <div class="login-card">
-                    <div class="login-kicker">Acesso Restrito</div>
-                    <h1 class="login-titulo">{html.escape(NOME_APLICACAO)}</h1>
-                    <p class="login-texto">
-                        Entre com sua conta Google institucional ou pessoal para acessar os módulos do sistema.
-                    </p>
-                </div>
-                """,
+                f'<div class="login-card">'
+                f'<div class="login-kicker">Acesso Restrito</div>'
+                f'<h1 class="login-titulo">{html.escape(NOME_APLICACAO)}</h1>'
+                f'<p class="login-texto">'
+                f"Entre com sua conta Google institucional ou pessoal para acessar os módulos do sistema."
+                f"</p></div>",
                 unsafe_allow_html=True,
             )
             st.button(
