@@ -203,7 +203,7 @@ class AtendimentoService:
                 conexao,
                 tipo=TipoContaFinanceira.RECEBER,
                 descricao=(
-                    f"Atendimento #{atendimento.id} — "
+                    f"Atendimento #{atendimento.id} - "
                     f"{atendimento.servico_nome} ({atendimento.paciente_nome})"
                 ),
                 categoria=CategoriaFinanceira.ATENDIMENTO_CLINICO,

@@ -1,9 +1,10 @@
+import html
 from dataclasses import dataclass
 
 import streamlit as st
 
 from src.core.auth import encerrar_sessao
-from src.core.constants import NOME_APLICACAO, ROTULOS_MODULO
+from src.core.constants import ROTULOS_MODULO
 from src.core.database import GerenciadorBanco
 from src.core.enums import ModuloSistema
 from src.domain.models import Usuario
@@ -61,9 +62,20 @@ def renderizar_barra_lateral(
     usuario: Usuario,
     modulos_disponiveis: list[ModuloSistema],
 ) -> ModuloSistema:
-    st.sidebar.title(NOME_APLICACAO)
-    st.sidebar.caption(f"{usuario.nome} ({usuario.perfil.value})")
-    st.sidebar.caption(usuario.email)
+    st.sidebar.markdown(
+        f"""
+        <div class="sidebar-marca">
+            <div class="sidebar-marca-sigla">ERP Oftalmologia</div>
+            <div class="sidebar-marca-nome">Clínica Oftalmológica</div>
+        </div>
+        <div class="sidebar-user-card">
+            <div class="sidebar-user-nome">{html.escape(usuario.nome)}</div>
+            <div class="sidebar-user-email">{html.escape(usuario.email)}</div>
+            <span class="perfil-badge">{html.escape(usuario.perfil.value)}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     st.sidebar.divider()
 
     mapa_rotulos = {ROTULOS_MODULO[m]: m for m in modulos_disponiveis}

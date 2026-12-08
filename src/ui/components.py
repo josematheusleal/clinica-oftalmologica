@@ -1,3 +1,4 @@
+import html
 from collections.abc import Callable
 from datetime import date, datetime
 from decimal import Decimal
@@ -19,13 +20,13 @@ def formatar_moeda(valor: Decimal | float | int) -> str:
 
 def formatar_data(valor: date | None) -> str:
     if valor is None:
-        return "—"
+        return "-"
     return valor.strftime("%d/%m/%Y")
 
 
 def formatar_data_hora(valor: datetime | None) -> str:
     if valor is None:
-        return "—"
+        return "-"
     return valor.strftime("%d/%m/%Y %H:%M")
 
 
@@ -33,9 +34,21 @@ def formatar_status_ativo(ativo: bool) -> str:
     return "Ativo" if ativo else "Inativo"
 
 
-def cabecalho_pagina(titulo: str, subtitulo: str) -> None:
-    st.title(titulo)
-    st.caption(subtitulo)
+def cabecalho_pagina(
+    titulo: str,
+    subtitulo: str,
+    secao: str = "Gestão Clínica Integrada",
+) -> None:
+    st.markdown(
+        f"""
+        <div class="pagina-cabecalho">
+            <div class="pagina-kicker">{html.escape(secao)}</div>
+            <h1 class="pagina-titulo">{html.escape(titulo)}</h1>
+            <p class="pagina-subtitulo">{html.escape(subtitulo)}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def filtro_ativos(chave: str) -> bool:

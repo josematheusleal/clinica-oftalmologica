@@ -38,7 +38,7 @@ def renderizar_administracao(auth_service: AuthService, usuario: Usuario) -> Non
 
     st.divider()
     st.subheader("Alterar perfil ou status")
-    mapa = {f"#{u.id} — {u.nome} ({u.email})": u for u in usuarios}
+    mapa = {f"#{u.id} - {u.nome} ({u.email})": u for u in usuarios}
     selecionado = mapa[
         st.selectbox("Usuário", list(mapa.keys()), key="adm_usuario_sel")
     ]

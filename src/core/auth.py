@@ -1,3 +1,5 @@
+import html
+
 import streamlit as st
 
 from src.core.constants import NOME_APLICACAO
@@ -26,14 +28,26 @@ def encerrar_sessao() -> None:
 def exigir_autenticacao(auth_service: AuthService) -> Usuario:
     if not _usuario_google_logado():
         st.session_state.pop(CHAVE_SESSAO_USUARIO, None)
-        st.title(NOME_APLICACAO)
-        st.subheader("Acesso restrito")
-        st.write("Faça login com sua conta Google para acessar o sistema.")
-        st.button(
-            "Entrar com Google",
-            type="primary",
-            on_click=st.login,
-        )
+        _, coluna_central, _ = st.columns([1, 1.35, 1])
+        with coluna_central:
+            st.markdown(
+                f"""
+                <div class="login-card">
+                    <div class="login-kicker">Acesso Restrito</div>
+                    <h1 class="login-titulo">{html.escape(NOME_APLICACAO)}</h1>
+                    <p class="login-texto">
+                        Entre com sua conta Google institucional ou pessoal para acessar os módulos do sistema.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.button(
+                "Entrar com Google",
+                type="primary",
+                on_click=st.login,
+                use_container_width=True,
+            )
         st.stop()
 
     email, nome = _extrair_dados_google()

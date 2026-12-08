@@ -57,7 +57,7 @@ def _aba_pedidos(
     st.divider()
     st.subheader("Detalhes e ações do pedido")
     mapa = {
-        f"#{c.id} — {c.fornecedor_nome} ({c.status.value}) — {formatar_moeda(c.valor_total)}": c.id
+        f"#{c.id} - {c.fornecedor_nome} ({c.status.value}) - {formatar_moeda(c.valor_total)}": c.id
         for c in compras
     }
     compra_id = mapa[
@@ -116,7 +116,7 @@ def _aba_nova_compra(
         st.session_state[CHAVE_ITENS_COMPRA] = []
 
     mapa_produtos = {
-        f"{p.sku} — {p.nome} (custo atual: {formatar_moeda(p.preco_custo)})": p
+        f"{p.sku} - {p.nome} (custo atual: {formatar_moeda(p.preco_custo)})": p
         for p in produtos
     }
     st.subheader("1. Adicionar itens")

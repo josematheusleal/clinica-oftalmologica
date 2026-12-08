@@ -164,7 +164,7 @@ class CompraService:
             self._financeiro.registrar_conta_na_transacao(
                 conexao,
                 tipo=TipoContaFinanceira.PAGAR,
-                descricao=f"Compra #{compra.id} — {compra.fornecedor_nome}",
+                descricao=f"Compra #{compra.id} - {compra.fornecedor_nome}",
                 categoria=CategoriaFinanceira.COMPRA_ESTOQUE,
                 valor=compra.valor_total,
                 data_vencimento=compra.data_vencimento,

@@ -41,7 +41,7 @@ def _aba_posicao(service: EstoqueService, usuario: Usuario) -> None:
                 "Produto": p.nome,
                 "Tipo": p.tipo.value,
                 "Categoria": p.categoria_nome,
-                "Localização": p.localizacao or "—",
+                "Localização": p.localizacao or "-",
                 "Saldo": f"{p.estoque_atual} {p.unidade}",
                 "Mínimo": p.estoque_minimo,
                 "Situação": (
@@ -59,7 +59,7 @@ def _aba_movimentacoes(service: EstoqueService, usuario: Usuario) -> None:
     produtos = service.listar_posicao(usuario, apenas_ativos=False)
     opcoes_produto: dict[str, int | None] = {"Todos os produtos": None}
     for produto in produtos:
-        opcoes_produto[f"{produto.sku} — {produto.nome}"] = produto.id
+        opcoes_produto[f"{produto.sku} - {produto.nome}"] = produto.id
 
     opcoes_tipo: dict[str, TipoMovimentacaoEstoque | None] = {"Todos os tipos": None}
     for tipo in TipoMovimentacaoEstoque:
@@ -109,7 +109,7 @@ def _aba_ajuste(service: EstoqueService, usuario: Usuario) -> None:
         return
 
     mapa_produtos = {
-        f"{p.sku} — {p.nome} (saldo atual: {p.estoque_atual} {p.unidade})": p.id
+        f"{p.sku} - {p.nome} (saldo atual: {p.estoque_atual} {p.unidade})": p.id
         for p in produtos
     }
     opcoes_ajuste = {

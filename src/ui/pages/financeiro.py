@@ -75,7 +75,7 @@ def _aba_contas(service: FinanceiroService, usuario: Usuario) -> None:
     st.divider()
     st.subheader("Quitar ou cancelar conta em aberto")
     mapa_abertas = {
-        f"#{c.id} — [{c.tipo.value}] {c.descricao} ({formatar_moeda(c.valor)})": c
+        f"#{c.id} - [{c.tipo.value}] {c.descricao} ({formatar_moeda(c.valor)})": c
         for c in abertas
     }
     selecionada = mapa_abertas[
@@ -134,11 +134,11 @@ def _aba_fluxo_caixa(service: FinanceiroService, usuario: Usuario) -> None:
                 "Valor": formatar_moeda(l.valor),
                 "Pagamento": l.forma_pagamento.value,
                 "Descrição": l.descricao,
-                "Conta": f"#{l.conta_id}" if l.conta_id is not None else "—",
+                "Conta": f"#{l.conta_id}" if l.conta_id is not None else "-",
                 "Estorno de": (
                     f"#{l.lancamento_estornado_id}"
                     if l.lancamento_estornado_id is not None
-                    else "—"
+                    else "-"
                 ),
                 "Usuário": l.usuario_nome,
             }
@@ -157,7 +157,7 @@ def _aba_fluxo_caixa(service: FinanceiroService, usuario: Usuario) -> None:
 
     with st.expander("Estornar lançamento"):
         mapa = {
-            f"#{l.id} — {l.tipo.value} {formatar_moeda(l.valor)} | {l.descricao}": l.id
+            f"#{l.id} - {l.tipo.value} {formatar_moeda(l.valor)} | {l.descricao}": l.id
             for l in originais
         }
         with st.form("form_estornar_lancamento"):

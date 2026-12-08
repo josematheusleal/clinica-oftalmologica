@@ -58,7 +58,7 @@ def _aba_vendas(
     st.divider()
     st.subheader("Detalhes, comprovante e ações")
     mapa = {
-        f"#{v.id} — {v.paciente_nome} ({v.status.value}) — {formatar_moeda(v.valor_total)}": v.id
+        f"#{v.id} - {v.paciente_nome} ({v.status.value}) - {formatar_moeda(v.valor_total)}": v.id
         for v in vendas
     }
     venda_id = mapa[
@@ -164,7 +164,7 @@ def _aba_nova_venda(
 
     if tipo_escolhido == "Produto":
         mapa_produtos = {
-            f"{p.sku} — {p.nome} (saldo: {p.estoque_atual} {p.unidade} | {formatar_moeda(p.preco_venda)})": p
+            f"{p.sku} - {p.nome} (saldo: {p.estoque_atual} {p.unidade} | {formatar_moeda(p.preco_venda)})": p
             for p in produtos
         }
         prod_sel = mapa_produtos[
@@ -235,7 +235,7 @@ def _aba_nova_venda(
     st.divider()
     st.subheader("2. Finalizar orçamento / venda")
     mapa_pacientes = {
-        f"{p.nome} ({p.cpf}) — {p.convenio_nome}": p.id for p in pacientes
+        f"{p.nome} ({p.cpf}) - {p.convenio_nome}": p.id for p in pacientes
     }
     opcoes_pagamento = [fp.value for fp in FORMAS_PAGAMENTO_VENDA]
     with st.form("form_finalizar_venda"):

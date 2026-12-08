@@ -19,6 +19,7 @@ from src.ui.pages.financeiro import renderizar_financeiro
 from src.ui.pages.inicio import renderizar_inicio
 from src.ui.pages.operacional import renderizar_operacional
 from src.ui.pages.vendas import renderizar_vendas
+from src.ui.theme import aplicar_tema
 
 st.set_page_config(page_title=NOME_APLICACAO, layout="wide")
 
@@ -30,6 +31,7 @@ def _obter_servicos() -> ContainerServicos:
 
 
 def main() -> None:
+    aplicar_tema()
     try:
         servicos = _obter_servicos()
     except ErroConfiguracao as erro:

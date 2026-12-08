@@ -77,7 +77,7 @@ def _aba_pacientes(service: CadastroService, usuario: Usuario, pode_editar: bool
     if not todos:
         return
     with st.expander("Editar ou inativar paciente"):
-        mapa = {f"#{p.id} — {p.nome} ({p.cpf})": p for p in todos}
+        mapa = {f"#{p.id} - {p.nome} ({p.cpf})": p for p in todos}
         selecionado = mapa[st.selectbox("Paciente", list(mapa.keys()), key="ed_pac_sel")]
         rotulos_conv = list(opcoes_conv.keys())
         ids_conv = list(opcoes_conv.values())
@@ -155,7 +155,7 @@ def _aba_profissionais(
     if not todos:
         return
     with st.expander("Editar ou inativar profissional"):
-        mapa = {f"#{p.id} — {p.nome} ({p.registro_conselho})": p for p in todos}
+        mapa = {f"#{p.id} - {p.nome} ({p.registro_conselho})": p for p in todos}
         selecionado = mapa[st.selectbox("Profissional", list(mapa.keys()), key="ed_prof_sel")]
         with st.form("form_editar_profissional"):
             nome_ed = st.text_input("Nome", value=selecionado.nome)
@@ -219,7 +219,7 @@ def _aba_fornecedores(
     if not todos:
         return
     with st.expander("Editar ou inativar fornecedor"):
-        mapa = {f"#{f.id} — {f.razao_social} ({f.cnpj})": f for f in todos}
+        mapa = {f"#{f.id} - {f.razao_social} ({f.cnpj})": f for f in todos}
         selecionado = mapa[st.selectbox("Fornecedor", list(mapa.keys()), key="ed_forn_sel")]
         with st.form("form_editar_fornecedor"):
             razao_ed = st.text_input("Razão social", value=selecionado.razao_social)
@@ -309,7 +309,7 @@ def _aba_produtos(service: CadastroService, usuario: Usuario, pode_editar: bool)
     if not todos:
         return
     with st.expander("Editar ou inativar produto"):
-        mapa = {f"#{p.id} — {p.sku} | {p.nome}": p for p in todos}
+        mapa = {f"#{p.id} - {p.sku} | {p.nome}": p for p in todos}
         selecionado = mapa[st.selectbox("Produto", list(mapa.keys()), key="ed_prod_sel")]
         nomes_cat = list(opcoes_cat.keys())
         ids_cat = list(opcoes_cat.values())
@@ -426,7 +426,7 @@ def _aba_servicos(service: CadastroService, usuario: Usuario, pode_editar: bool)
     if not todos:
         return
     with st.expander("Editar ou inativar serviço"):
-        mapa = {f"#{s.id} — {s.nome}": s for s in todos}
+        mapa = {f"#{s.id} - {s.nome}": s for s in todos}
         selecionado = mapa[st.selectbox("Serviço", list(mapa.keys()), key="ed_serv_sel")]
         nomes_cat = list(opcoes_cat.keys())
         ids_cat = list(opcoes_cat.values())
@@ -507,7 +507,7 @@ def _aba_convenios(service: CadastroService, usuario: Usuario, pode_editar: bool
     if not todos:
         return
     with st.expander("Editar ou inativar convênio"):
-        mapa = {f"#{c.id} — {c.nome}": c for c in todos}
+        mapa = {f"#{c.id} - {c.nome}": c for c in todos}
         selecionado = mapa[st.selectbox("Convênio", list(mapa.keys()), key="ed_conv_sel")]
         with st.form("form_editar_convenio"):
             nome_ed = st.text_input("Nome", value=selecionado.nome)
@@ -573,7 +573,7 @@ def _aba_categorias(
     if not todos:
         return
     with st.expander("Editar ou inativar categoria"):
-        mapa = {f"#{c.id} — {c.nome} ({c.tipo.value})": c for c in todos}
+        mapa = {f"#{c.id} - {c.nome} ({c.tipo.value})": c for c in todos}
         selecionada = mapa[st.selectbox("Categoria", list(mapa.keys()), key="ed_cat_sel")]
         with st.form("form_editar_categoria"):
             nome_ed = st.text_input("Nome", value=selecionada.nome)

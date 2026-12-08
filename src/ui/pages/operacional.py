@@ -71,7 +71,7 @@ def _aba_agenda(
     st.divider()
     st.subheader("Detalhes e execução do atendimento")
     mapa = {
-        f"#{a.id} — {formatar_data_hora(a.data_hora_inicio)} | {a.paciente_nome} | {a.servico_nome} ({a.status.value})": a.id
+        f"#{a.id} - {formatar_data_hora(a.data_hora_inicio)} | {a.paciente_nome} | {a.servico_nome} ({a.status.value})": a.id
         for a in atendimentos
     }
     atendimento_id = mapa[
@@ -116,7 +116,7 @@ def _aba_agenda(
     st.markdown("**Consumo de insumos na conclusão (opcional)**")
     if produtos_insumo:
         mapa_insumos = {
-            f"{p.sku} — {p.nome} (saldo: {p.estoque_atual} {p.unidade})": p
+            f"{p.sku} - {p.nome} (saldo: {p.estoque_atual} {p.unidade})": p
             for p in produtos_insumo
         }
         col_i1, col_i2 = st.columns([3, 1])
@@ -216,13 +216,13 @@ def _aba_novo_agendamento(
         )
         return
 
-    mapa_pac = {f"{p.nome} ({p.cpf}) — {p.convenio_nome}": p.id for p in pacientes}
+    mapa_pac = {f"{p.nome} ({p.cpf}) - {p.convenio_nome}": p.id for p in pacientes}
     mapa_prof = {
-        f"{p.nome} — {p.especialidade} ({p.registro_conselho})": p.id
+        f"{p.nome} - {p.especialidade} ({p.registro_conselho})": p.id
         for p in profissionais
     }
     mapa_serv = {
-        f"{s.nome} — {formatar_moeda(s.valor_padrao)} ({s.duracao_minutos} min)": s.id
+        f"{s.nome} - {formatar_moeda(s.valor_padrao)} ({s.duracao_minutos} min)": s.id
         for s in servicos
     }
 
@@ -255,7 +255,7 @@ def renderizar_operacional(
     usuario: Usuario,
 ) -> None:
     cabecalho_pagina(
-        "Operacional — Atendimentos",
+        "Operacional - Atendimentos",
         "Agendamento, execução clínica de consultas/exames/procedimentos e consumo de insumos.",
     )
     abas = st.tabs(["Agenda e Atendimentos", "Novo Agendamento"])

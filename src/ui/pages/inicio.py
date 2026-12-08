@@ -1,3 +1,5 @@
+import html
+
 import streamlit as st
 
 from src.core.constants import ROTULOS_MODULO
@@ -5,14 +7,48 @@ from src.core.enums import ModuloSistema
 from src.domain.models import Usuario
 from src.ui.components import cabecalho_pagina
 
+ETAPAS_FLUXO: tuple[tuple[str, str, str], ...] = (
+    (
+        "01",
+        "Cadastros",
+        "Base de pacientes, profissionais, fornecedores, produtos, serviços, convênios e categorias.",
+    ),
+    (
+        "02",
+        "Compras",
+        "Registro de pedidos a fornecedores. O recebimento atualiza o estoque e gera conta a pagar.",
+    ),
+    (
+        "03",
+        "Estoque",
+        "Posição atual, alertas de estoque mínimo e razão imutável de entradas, saídas e ajustes.",
+    ),
+    (
+        "04",
+        "Vendas",
+        "Orçamentos e vendas de produtos ópticos e serviços, com baixa no estoque e conta a receber.",
+    ),
+    (
+        "05",
+        "Operacional",
+        "Agendamento clínico sem conflito de horário, consumo de insumos e geração de cobrança.",
+    ),
+    (
+        "06",
+        "Financeiro",
+        "Contas a pagar e receber, quitação no fluxo de caixa e estornos compensatórios.",
+    ),
+)
+
 
 def renderizar_inicio(
     usuario: Usuario,
     modulos_disponiveis: list[ModuloSistema],
 ) -> None:
     cabecalho_pagina(
-        "Clínica Oftalmológica — Sistema de Gestão (ERP)",
-        "Plataforma operacional integrada da 1ª VA.",
+        "Clínica Oftalmológica",
+        "Sistema de Gestão Integrado (ERP) para operação clínica, óptica, estoque e financeiro.",
+        secao="Visão Geral",
     )
 
     col1, col2, col3 = st.columns(3)
@@ -20,16 +56,18 @@ def renderizar_inicio(
     col2.metric("E-mail", usuario.email)
     col3.metric("Perfil de acesso", usuario.perfil.value)
 
-    st.divider()
     st.subheader("Fluxo integrado do ERP")
-    st.markdown(
-        "1. **Cadastros**: base de pacientes, profissionais, fornecedores, produtos, serviços, convênios e categorias.\n"
-        "2. **Compras**: registro de pedidos; ao receber, atualiza o **Estoque** e gera conta a pagar no **Financeiro**.\n"
-        "3. **Estoque**: posição atual, alertas de estoque mínimo e razão imutável de movimentações.\n"
-        "4. **Vendas**: orçamentos e vendas de produtos ópticos/serviços; ao confirmar, baixa o **Estoque** e gera conta a receber no **Financeiro**.\n"
-        "5. **Operacional**: agendamento de atendimentos clínicos sem conflito de horário; ao concluir, consome insumos do **Estoque** e gera conta a receber no **Financeiro**.\n"
-        "6. **Financeiro**: contas a pagar/receber, quitação com movimentação no fluxo de caixa e estornos compensatórios."
+    cards_html = "".join(
+        f"""
+        <div class="fluxo-card">
+            <span class="fluxo-numero">{numero}</span>
+            <div class="fluxo-titulo">{html.escape(titulo)}</div>
+            <p class="fluxo-texto">{html.escape(descricao)}</p>
+        </div>
+        """
+        for numero, titulo, descricao in ETAPAS_FLUXO
     )
+    st.markdown(f'<div class="fluxo-grid">{cards_html}</div>', unsafe_allow_html=True)
 
     st.subheader("Módulos liberados para o seu perfil")
     nomes_modulos = [
@@ -37,4 +75,14 @@ def renderizar_inicio(
         for modulo in modulos_disponiveis
         if modulo != ModuloSistema.INICIO
     ]
-    st.write(", ".join(nomes_modulos) if nomes_modulos else "Nenhum módulo adicional.")
+    if nomes_modulos:
+        pills_html = "".join(
+            f'<span class="modulo-pill">{html.escape(nome)}</span>'
+            for nome in nomes_modulos
+        )
+        st.markdown(
+            f'<div class="modulos-lista">{pills_html}</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.info("Nenhum módulo adicional liberado.")

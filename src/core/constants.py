@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from src.core.enums import FormaPagamento, ModuloSistema, PerfilUsuario
 
-NOME_APLICACAO = "Clínica Oftalmológica — ERP"
+NOME_APLICACAO = "Clínica Oftalmológica - ERP"
 
 UNIDADES_PRODUTO: tuple[str, ...] = ("UN", "PAR", "CX", "FR", "ML")
 

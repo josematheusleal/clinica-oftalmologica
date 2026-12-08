@@ -227,7 +227,7 @@ class VendaService:
         self._financeiro.registrar_conta_na_transacao(
             conexao,
             tipo=TipoContaFinanceira.RECEBER,
-            descricao=f"Venda #{venda.id} — {venda.paciente_nome}",
+            descricao=f"Venda #{venda.id} - {venda.paciente_nome}",
             categoria=CategoriaFinanceira.VENDA_OPTICA,
             valor=venda.valor_total,
             data_vencimento=data_vencimento,
